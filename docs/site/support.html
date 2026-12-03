@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Photo Courier Support / 照片信使支持</title>
+  <meta name="description" content="Photo Courier (照片信使) support: connection checks for Wi-Fi or cable, Photos and Local Network permissions, the optional agent skill for Claude Code and Codex, and how to report a problem. 照片信使支持：连接排查、权限检查、Agent Skill 安装与问题反馈。">
+  <link rel="canonical" href="https://wangyufeng.org/photo-courier/support/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Photo Courier Support / 照片信使支持">
+  <meta property="og:description" content="Photo Courier (照片信使) support: connection checks for Wi-Fi or cable, Photos and Local Network permissions, the optional agent skill for Claude Code and Codex, and how to report a problem. 照片信使支持：连接排查、权限检查、Agent Skill 安装与问题反馈。">
+  <meta property="og:url" content="https://wangyufeng.org/photo-courier/support/">
+  <meta property="og:image" content="https://wangyufeng.org/photo-courier/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Photo Courier for AI Agents / 照片信使">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wangyufeng.org/photo-courier/og.png">
+  <style>
+    :root { font: 17px/1.62 system-ui, -apple-system, sans-serif; color-scheme: light dark; }
+    body { max-width: 760px; margin: 0 auto; padding: 32px 20px 72px; }
+    h1, h2 { line-height: 1.25; }
+    section { margin-top: 40px; }
+    code { overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, currentColor 7%, transparent); }
+  </style>
+</head>
+<body>
+  <nav><a href="../">Photo Courier / 照片信使</a> · <a href="../privacy/">Privacy / 隐私政策</a></nav>
+  <main>
+    <section lang="en">
+      <h1>Photo Courier Support</h1>
+      <p>Photo Courier runs only on your iPhone or iPad and communicates with an approved agent on the same Wi-Fi or over a cable. It has no user account or developer cloud.</p>
+      <h2>Quick checks</h2>
+      <ol>
+        <li>Keep Photo Courier open in the foreground.</li>
+        <li>Confirm Photos and Local Network access in iOS Settings.</li>
+        <li>Make sure the device and the agent's computer are on the same Wi-Fi (and the network does not isolate clients), or connect them with a cable.</li>
+        <li>Start a new connection and check the agent name, source address, and requested access before allowing it.</li>
+      </ol>
+      <h2>Agent skill (optional)</h2>
+      <p>The copied connection details are all an agent needs. If you use Claude Code or Codex, you can also install this <a href="../skill/SKILL.md">skill</a> so the agent knows how to connect and behave:</p>
+      <pre><code>mkdir -p ~/.claude/skills/photo-courier &amp;&amp; curl -fsSL https://wangyufeng.org/photo-courier/skill/SKILL.md -o ~/.claude/skills/photo-courier/SKILL.md</code></pre>
+      <p>For Codex, use <code>~/.codex/skills/photo-courier</code> instead.</p>
+      <p>Support email: <a href="mailto:alanwang424@gmail.com">alanwang424@gmail.com</a></p>
+      <p>When reporting a problem, include the app version, iOS version, device model, and the stable API error code. Do not send photos, access tokens, private IP addresses, or photo identifiers.</p>
+    </section>
+
+    <section lang="zh-Hans">
+      <h1>照片信使支持</h1>
+      <p>照片信使只在 iPhone 或 iPad 上运行，并与同一 Wi-Fi 或数据线连接的、由你批准的 Agent 通信；它没有用户账号或开发者云端。</p>
+      <h2>快速检查</h2>
+      <ol>
+        <li>让照片信使保持在前台。</li>
+        <li>在 iOS 设置中确认照片和本地网络权限。</li>
+        <li>确认设备与运行 Agent 的电脑连同一个 Wi-Fi（且路由器没有启用客户端隔离），或用数据线连接。</li>
+        <li>重新发起连接，确认 Agent 名称、来源地址和请求读取的内容后再允许。</li>
+      </ol>
+      <h2>Agent Skill（可选）</h2>
+      <p>Agent 只需要你复制的连接信息就能工作。如果你用 Claude Code 或 Codex，也可以安装这份 <a href="../skill/SKILL.md">Skill</a>，让 Agent 知道怎么连接、怎么做：</p>
+      <pre><code>mkdir -p ~/.claude/skills/photo-courier &amp;&amp; curl -fsSL https://wangyufeng.org/photo-courier/skill/SKILL.md -o ~/.claude/skills/photo-courier/SKILL.md</code></pre>
+      <p>Codex 改用 <code>~/.codex/skills/photo-courier</code> 目录。</p>
+      <p>支持邮箱：<a href="mailto:alanwang424@gmail.com">alanwang424@gmail.com</a></p>
+      <p>报告问题时可附上 App 版本、iOS 版本、设备型号和稳定 API 错误码。请勿发送照片、访问令牌、私有 IP 地址或照片标识。</p>
+    </section>
+  </main>
+</body>
+</html>

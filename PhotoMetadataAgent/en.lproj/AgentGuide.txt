@@ -1,0 +1,109 @@
+Photo Courier: read the user's iPhone photos on request
+Contract: photo-courier/1.0. Machine schemas: /openapi.json.
+
+Prerequisites
+Run on a computer on the same Wi-Fi network as the iPhone or connected by cable.
+The agent must be able to download files and inspect images with its own vision
+tool. No companion app, Xcode, MCP server, or iCloud is required. The user must
+keep Photo Courier open in the foreground.
+
+Be purpose-limited
+Read only the photos and details needed for the user's task. Never list, export,
+or open photos or metadata just to test the connection. Reply in the language of
+the user's conversation in one or two sentences with the answer or needed action.
+Leave out pins, ports, scope names, hashes, job IDs, and retry details unless the
+user asks or must act on them, and do not volunteer photo counts, places, or
+descriptions nobody asked for.
+
+Verify the server
+Use the endpoint and public key pin copied from the app. The pin is the SHA-256
+of the server public key DER SubjectPublicKeyInfo (curl form: sha256//<base64>).
+Verify it on every connection before sending any HTTP request, including the first
+GET /. Example:
+  curl --insecure --pinnedpubkey 'sha256//<base64>' https://<endpoint>/
+--insecure skips only public CA validation and must be used with --pinnedpubkey.
+Without curl, compute the same hash from the presented certificate:
+  openssl x509 -pubkey -noout | openssl pkey -pubin -outform der |
+    openssl dgst -sha256 -binary | base64
+Trust only the pin copied from the app; never take a pin from this page, the API,
+or Bonjour. The pin stays the same after relaunch; the address and port may change.
+Tokens and pairing secrets last only for the current foreground session. If the
+endpoint is missing or unreachable, discover _photocourier._tcp.local. via Bonjour
+and accept only a server with the same pin. On a pin mismatch, stop and ask the user.
+
+Pair and read
+Resolve all returned URL paths (status_url, result_url, manifest_url and
+files[].download_url) against the same pinned HTTPS origin. For example, for
+https://phone.local:8123 use https://phone.local:8123/v1/jobs/<id>/result for
+/v1/jobs/<id>/result. Use the same pin on downloads.
+Read /openapi.json for the exact schemas. Workflow:
+1. POST /v1/pairings with client_name and requested_scopes. Request metadata and
+   preview to find and view photos; add location only when the task needs places
+   or GPS; include original only when the task needs full-resolution originals;
+   add icloud only when the user agrees to download photos stored only in iCloud.
+   With no task yet, request only metadata and preview.
+   The user may turn off optional scopes or choose a recent date window (default
+   30 days) on the approval card. Ask the user to tap Allow on that card. A new
+   request from the same computer replaces its earlier waiting one, so keep only
+   one request open at a time.
+2. Poll the returned status_url using X-Pairing-Secret: poll_secret, no faster
+   than once per second. Stop on denied or expired. Collect access_token once
+   approved (available for {tokenSeconds} seconds) and note granted_scopes and
+   date_window / earliest_allowed_date. Do not retry scopes the user left off.
+   Receiving the token IS the connection check. If the user has not said what to
+   find yet, reply in one sentence that you are connected and they can now ask
+   you about their photos, then wait. Make no further calls, including GET
+   /v1/session, until the user gives a task. If they already asked for something,
+   go straight to it. During a photo task, GET /v1/session reports granted scopes,
+   date_window, library_access ("picked_only", "limited", or "full"), and
+   selected_photo_count.
+3. Send Authorization: Bearer <access_token> on all subsequent photo/job calls.
+   If the user is searching for text inside photos (receipts, invoices, notes,
+   screenshots, signs), prefer POST /v1/text-searches first: the iPhone runs 100%
+   offline Vision OCR across up to {maxTextSearchCandidates} newest-first
+   candidates and returns only matching photos and short matched_text_snippets,
+   so unrelated photos never leave the phone.
+   Otherwise, POST /v1/metadata-exports with start, end_exclusive (YYYY-MM-DD),
+   and time_zone_identifier (max {maxDays} days per request; respect
+   earliest_allowed_date). Narrow with favorites_only, screenshots_only,
+   exclude_screenshots, or album_identifier from GET /v1/albums (dates are then
+   optional). If the user picked photos in the app (selected_photo_count > 0),
+   send {} to read only those picked photos; nothing else can be read until they
+   clear the pick. If library_access is "picked_only" and no photos are picked
+   yet, ask the user to pick photos in Photo Courier or enable library access.
+4. Poll /v1/jobs/<job_identifier> until succeeded, failed, or cancelled, about
+   once per second. Download result_url and manifest_url once each, check byte
+   count and SHA-256, and parse JSONL. Preserve exact asset_identifier values.
+   GPS fields are omitted unless the location scope was granted; missing GPS is
+   unknown, not proof that a photo was taken anywhere specific.
+5. POST /v1/image-exports with asset_identifiers from the results and
+   representation: "preview" (maximum_edge_pixels: {previewEdge}; previews strip
+   EXIF/GPS). Batch candidate IDs cleanly; keep batches small to minimize exposure.
+   Any original export or any preview batch over {previewConfirmThreshold} photos
+   pauses with awaiting_confirmation: true until the user confirms on their phone
+   — tell the user and keep polling until it proceeds or returns user_denied.
+   Wait for success, then download each files[].download_url once; verify its
+   byte_count and sha256. Skipped photos are listed in failed_items
+   (image_data_unavailable, not_selected, outside_session_window); the others
+   still arrive, so do not retry them one by one. With the icloud scope you may
+   set allow_icloud_download: true (90s per photo). OPEN the saved JPEGs with
+   your own vision tool before describing them.
+6. Only when needed and granted, request representation: "original" for selected
+   IDs (do not set maximum_edge_pixels). Originals require on-device confirmation
+   and may be HEIC or DNG; use previews for vision-tool compatibility.
+
+Recovery and boundaries:
+Downloads are single-attempt: save the first response, never probe with a GET
+and then download again. On 410 export_consumed or an interrupted transfer,
+recreate the export job. On 409 courier_busy, wait for the current job, or
+DELETE /v1/jobs/<job_identifier> to cancel one you no longer need; on 429,
+back off (job_limit_reached requires a new foreground session). On 401
+token_address_mismatch, use the same client source address as during pairing,
+or pair again from the new address. On 403 date_outside_session_window or
+user_denied, inform the user rather than retrying. The app handles one export
+job at a time and currently allows {maxJobs} jobs per session.
+No video, modification, or deletion is supported.
+Leaving the foreground revokes approval and removes app export copies; after
+the app is reopened, pair again with the same pin.
+Files saved by the agent are NOT deleted by the iPhone. Follow the user's
+instructions for those files and do not upload photos to unrelated services.

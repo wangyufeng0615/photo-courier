@@ -1,0 +1,10 @@
+.DS_Store
+DerivedData*/
+build/
+.build/
+.derived-data/
+.private-exports/
+__pycache__/
+*.pyc
+*.xcuserstate
+xcuserdata/

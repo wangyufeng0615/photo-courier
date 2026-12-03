@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld more requests waiting</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ waiting</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld more request</string>
+			<key>other</key>
+			<string>%lld more requests</string>
+		</dict>
+	</dict>
+	<key>Preparing %lld photos…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Preparing %#@n@…</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld photo</string>
+			<key>other</key>
+			<string>%lld photos</string>
+		</dict>
+	</dict>
+	<key>Shared details of %lld photos</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Shared details of %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld photo</string>
+			<key>other</key>
+			<string>%lld photos</string>
+		</dict>
+	</dict>
+	<key>Shared %lld photo previews</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Shared %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld photo preview</string>
+			<key>other</key>
+			<string>%lld photo previews</string>
+		</dict>
+	</dict>
+	<key>Shared %lld original photos</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Shared %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld original photo</string>
+			<key>other</key>
+			<string>%lld original photos</string>
+		</dict>
+	</dict>
+	<key>; skipped %lld unavailable photos</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>; skipped %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld unavailable photo</string>
+			<key>other</key>
+			<string>%lld unavailable photos</string>
+		</dict>
+	</dict>
+	<key>Agent sees only %lld picked photos</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Agent sees only %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld picked photo</string>
+			<key>other</key>
+			<string>%lld picked photos</string>
+		</dict>
+	</dict>
+	<key>%@ can read only the %lld picked photos until you leave the app.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$@ can read only the %2$#@n@ until you leave the app.</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld picked photo</string>
+			<key>other</key>
+			<string>%lld picked photos</string>
+		</dict>
+	</dict>
+	<key>Double-tap to view %lld photos</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Double-tap to view %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld photo</string>
+			<key>other</key>
+			<string>%lld photos</string>
+		</dict>
+	</dict>
+	<key>Copy the connection details; your agent will see only the %lld picked photos.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Copy the connection details; your agent will see only the %#@n@.</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld picked photo</string>
+			<key>other</key>
+			<string>%lld picked photos</string>
+		</dict>
+	</dict>
+	<key>“%@” wants to export %lld original photos.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>“%1$@” wants to export %2$#@n@.</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld original photo</string>
+			<key>other</key>
+			<string>%lld original photos</string>
+		</dict>
+	</dict>
+	<key>“%@” wants to export %lld photo previews.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>“%1$@” wants to export %2$#@n@.</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld photo preview</string>
+			<key>other</key>
+			<string>%lld photo previews</string>
+		</dict>
+	</dict>
+	<key>Waiting for OK: %lld original photos</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Waiting for OK: %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld original photo</string>
+			<key>other</key>
+			<string>%lld original photos</string>
+		</dict>
+	</dict>
+	<key>Waiting for OK: %lld photo previews</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Waiting for OK: %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld photo preview</string>
+			<key>other</key>
+			<string>%lld photo previews</string>
+		</dict>
+	</dict>
+	<key>Matched %lld photos by text</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Matched %#@n@ by text</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld photo</string>
+			<key>other</key>
+			<string>%lld photos</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

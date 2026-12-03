@@ -1,0 +1,117 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "display-p3:0.11765,0.14902,0.21961,1.00000",
+      "display-p3:0.03137,0.04314,0.07451,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "groups": [
+    {
+      "name": "photo",
+      "layers": [
+        {
+          "image-name": "4-photo.svg",
+          "name": "photo",
+          "glass": true,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          },
+          "fill": {
+            "solid": "display-p3:1.00000,1.00000,1.00000,1.00000"
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "lighting": "combined"
+    },
+    {
+      "name": "portal",
+      "layers": [
+        {
+          "image-name": "3-glow.png",
+          "name": "glow",
+          "glass": false,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          },
+          "fill": {
+            "solid": "display-p3:1.00000,0.54118,0.11765,1.00000"
+          },
+          "opacity": 0.85,
+          "blend-mode": "plus-lighter"
+        },
+        {
+          "image-name": "2-rim.svg",
+          "name": "rim",
+          "glass": true,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          },
+          "fill": {
+            "solid": "display-p3:1.00000,0.62745,0.22745,1.00000"
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "lighting": "combined"
+    },
+    {
+      "name": "tunnel",
+      "layers": [
+        {
+          "image-name": "1-tunnel.png",
+          "name": "tunnel",
+          "glass": false,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "specular": false,
+      "lighting": "combined"
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}

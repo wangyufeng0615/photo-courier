@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "照片信使";
+"NSPhotoLibraryUsageDescription" = "仅在你或已批准的 Agent 发起请求时读取你授权的照片；不会修改照片，也不会上传到开发者服务器。";
+"NSLocalNetworkUsageDescription" = "通过本地 Wi-Fi 连接你批准的 Agent。";
+"CFBundleName" = "照片信使";

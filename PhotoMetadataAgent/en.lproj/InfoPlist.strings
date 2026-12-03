@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Photo Courier";
+"NSPhotoLibraryUsageDescription" = "Reads only the photos you allow when you or an approved agent requests them. Photo Courier never modifies photos or uploads them to the developer.";
+"NSLocalNetworkUsageDescription" = "Connects to an agent you approve on your local Wi-Fi network.";
+"CFBundleName" = "Photo Courier";

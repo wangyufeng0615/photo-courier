@@ -1,0 +1,247 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000001 = {isa = PBXBuildFile; fileRef = C10000000000000000000001; };
+		B10000000000000000000002 = {isa = PBXBuildFile; fileRef = C10000000000000000000002; };
+		B10000000000000000000003 = {isa = PBXBuildFile; fileRef = C10000000000000000000003; };
+		B10000000000000000000004 = {isa = PBXBuildFile; fileRef = C10000000000000000000004; };
+		B10000000000000000000005 = {isa = PBXBuildFile; fileRef = C10000000000000000000005; };
+		B10000000000000000000006 = {isa = PBXBuildFile; fileRef = C10000000000000000000006; };
+		B10000000000000000000008 = {isa = PBXBuildFile; fileRef = C10000000000000000000008; };
+		B1000000000000000000000A = {isa = PBXBuildFile; fileRef = C1000000000000000000000A; };
+		B1000000000000000000000B = {isa = PBXBuildFile; fileRef = C1000000000000000000000C; };
+		B1000000000000000000000D = {isa = PBXBuildFile; fileRef = C10000000000000000000010; };
+		B1000000000000000000000E = {isa = PBXBuildFile; fileRef = C10000000000000000000011; };
+		B1000000000000000000000F = {isa = PBXBuildFile; fileRef = C10000000000000000000012; };
+		B10000000000000000000014 = {isa = PBXBuildFile; fileRef = C10000000000000000000017; };
+		B10000000000000000000015 = {isa = PBXBuildFile; fileRef = C10000000000000000000018; };
+		B10000000000000000000016 = {isa = PBXBuildFile; fileRef = C10000000000000000000019; };
+		B10000000000000000000017 = {isa = PBXBuildFile; fileRef = C1000000000000000000001A; };
+		B10000000000000000000018 = {isa = PBXBuildFile; fileRef = C1000000000000000000001B; };
+		B10000000000000000000019 = {isa = PBXBuildFile; fileRef = C1000000000000000000001C; };
+		B1000000000000000000001A = {isa = PBXBuildFile; fileRef = C1000000000000000000001D; };
+		B1000000000000000000001B = {isa = PBXBuildFile; fileRef = C1000000000000000000001E; };
+		B1000000000000000000001C = {isa = PBXBuildFile; fileRef = C1000000000000000000001F; };
+		B1000000000000000000001D = {isa = PBXBuildFile; fileRef = C10000000000000000000020; };
+		B1000000000000000000001F = {isa = PBXBuildFile; fileRef = C10000000000000000000022; };
+		B10000000000000000000020 = {isa = PBXBuildFile; fileRef = C10000000000000000000023; };
+		B10000000000000000000021 = {isa = PBXBuildFile; fileRef = C10000000000000000000024; };
+		B10000000000000000000022 = {isa = PBXBuildFile; fileRef = C10000000000000000000025; };
+		B10000000000000000000023 = {isa = PBXBuildFile; fileRef = C10000000000000000000026; };
+		B10000000000000000000024 = {isa = PBXBuildFile; fileRef = C10000000000000000000027; };
+		B10000000000000000000025 = {isa = PBXBuildFile; fileRef = C10000000000000000000028; };
+		B10000000000000000000026 = {isa = PBXBuildFile; fileRef = C10000000000000000000029; };
+		B10000000000000000000027 = {isa = PBXBuildFile; fileRef = C1000000000000000000002A; };
+		B10000000000000000000028 = {isa = PBXBuildFile; fileRef = C1000000000000000000002B; };
+		B10000000000000000000029 = {isa = PBXBuildFile; fileRef = C1000000000000000000002C; };
+		B1000000000000000000002A = {isa = PBXBuildFile; fileRef = C10000000000000000000031; };
+		B1000000000000000000002B = {isa = PBXBuildFile; fileRef = C10000000000000000000032; };
+		B10000000000000000000040 = {isa = PBXBuildFile; fileRef = C10000000000000000000042; };
+		B1000000000000000000002C = {isa = PBXBuildFile; fileRef = C10000000000000000000033; };
+		B1000000000000000000002D = {isa = PBXBuildFile; fileRef = C10000000000000000000034; };
+		B1000000000000000000002E = {isa = PBXBuildFile; fileRef = C10000000000000000000035; };
+		B10000000000000000000070 = {isa = PBXBuildFile; fileRef = C10000000000000000000070; };
+		B10000000000000000000081 = {isa = PBXBuildFile; fileRef = C10000000000000000000081; };
+		B10000000000000000000082 = {isa = PBXBuildFile; fileRef = C10000000000000000000082; };
+		B10000000000000000000083 = {isa = PBXBuildFile; fileRef = C10000000000000000000083; };
+		B10000000000000000000084 = {isa = PBXBuildFile; fileRef = C10000000000000000000084; };
+		B10000000000000000000085 = {isa = PBXBuildFile; fileRef = C10000000000000000000085; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D10000000000000000000001 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000000;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000001;
+			remoteInfo = PhotoMetadataAgent;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		C10000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMetadataAgentApp.swift; sourceTree = "<group>"; };
+		C10000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		C10000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMetadataRecord.swift; sourceTree = "<group>"; };
+		C10000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageMetadataReader.swift; sourceTree = "<group>"; };
+		C10000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataFileEncoder.swift; sourceTree = "<group>"; };
+		C10000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMetadataExporter.swift; sourceTree = "<group>"; };
+		C10000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportView.swift; sourceTree = "<group>"; };
+		C1000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataFileEncoderTests.swift; sourceTree = "<group>"; };
+		C1000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C1000000000000000000000C = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C1000000000000000000000D = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoMetadataAgent.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1000000000000000000000E = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoMetadataAgentTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C10000000000000000000010 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentContract.swift; sourceTree = "<group>"; };
+		C10000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageExportContract.swift; sourceTree = "<group>"; };
+		C10000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoImageExporter.swift; sourceTree = "<group>"; };
+		C10000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageExportContractTests.swift; sourceTree = "<group>"; };
+		C10000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportRetentionManagerTests.swift; sourceTree = "<group>"; };
+		C10000000000000000000019 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBridgeContract.swift; sourceTree = "<group>"; };
+		C1000000000000000000001A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPMessage.swift; sourceTree = "<group>"; };
+		C1000000000000000000001B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPRequestParser.swift; sourceTree = "<group>"; };
+		C1000000000000000000001C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeSecurity.swift; sourceTree = "<group>"; };
+		C1000000000000000000001D = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeWebPage.swift; sourceTree = "<group>"; };
+		C1000000000000000000001E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeAPIRouter.swift; sourceTree = "<group>"; };
+		C1000000000000000000001F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBridgeHTTPServer.swift; sourceTree = "<group>"; };
+		C10000000000000000000020 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeSessionManager.swift; sourceTree = "<group>"; };
+		C10000000000000000000022 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBridgeController.swift; sourceTree = "<group>"; };
+		C10000000000000000000084 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickedPhotoStore.swift; sourceTree = "<group>"; };
+		C10000000000000000000085 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceTextSearcher.swift; sourceTree = "<group>"; };
+		C10000000000000000000023 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBridgeValidationTests.swift; sourceTree = "<group>"; };
+		C10000000000000000000024 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPRequestParserTests.swift; sourceTree = "<group>"; };
+		C10000000000000000000025 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeSecurityTests.swift; sourceTree = "<group>"; };
+		C10000000000000000000026 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeSessionManagerTests.swift; sourceTree = "<group>"; };
+		C10000000000000000000027 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeAPIRouterTests.swift; sourceTree = "<group>"; };
+		C10000000000000000000028 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBridgeHTTPServerTests.swift; sourceTree = "<group>"; };
+		C10000000000000000000029 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C10000000000000000000035 = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		C1000000000000000000002A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBridgeControllerTests.swift; sourceTree = "<group>"; };
+		C1000000000000000000002B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoExportExecutionGate.swift; sourceTree = "<group>"; };
+		C1000000000000000000002C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoExportExecutionGateTests.swift; sourceTree = "<group>"; };
+		C1000000000000000000002D = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = English; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		C1000000000000000000002E = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "Simplified Chinese"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		C1000000000000000000002F = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = English; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C10000000000000000000030 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "Simplified Chinese"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C10000000000000000000040 = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = English; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		C10000000000000000000033 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EphemeralExportManager.swift; sourceTree = "<group>"; };
+		C10000000000000000000034 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalTLSIdentity.swift; sourceTree = "<group>"; };
+		C10000000000000000000071 = {isa = PBXFileReference; lastKnownFileType = text; name = en; path = en.lproj/AgentGuide.txt; sourceTree = "<group>"; };
+		C10000000000000000000072 = {isa = PBXFileReference; lastKnownFileType = text; name = "zh-Hans"; path = "zh-Hans.lproj/AgentGuide.txt"; sourceTree = "<group>"; };
+		C10000000000000000000081 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionStatusViews.swift; sourceTree = "<group>"; };
+		C10000000000000000000082 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadHistoryView.swift; sourceTree = "<group>"; };
+		C10000000000000000000083 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E10000000000000000000001 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		E10000000000000000000002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F10000000000000000000000 = {
+			isa = PBXGroup;
+			children = (F10000000000000000000001, F10000000000000000000007, F10000000000000000000008);
+			sourceTree = "<group>";
+		};
+		F10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (F10000000000000000000002, F10000000000000000000003, F10000000000000000000004, F10000000000000000000005, C10000000000000000000031, C10000000000000000000032, C10000000000000000000070, C10000000000000000000042, C1000000000000000000000B, C1000000000000000000000C, C10000000000000000000029, C10000000000000000000035);
+			path = PhotoMetadataAgent;
+			sourceTree = "<group>";
+		};
+		F10000000000000000000002 = {isa = PBXGroup; children = (C10000000000000000000001); path = App; sourceTree = "<group>"; };
+		F10000000000000000000003 = {isa = PBXGroup; children = (C10000000000000000000002, C10000000000000000000003, C10000000000000000000010, C10000000000000000000011, C10000000000000000000019); path = Domain; sourceTree = "<group>"; };
+		F10000000000000000000004 = {isa = PBXGroup; children = (C10000000000000000000004, C10000000000000000000005, C10000000000000000000006, C10000000000000000000012, C1000000000000000000001A, C1000000000000000000001B, C1000000000000000000001C, C1000000000000000000001D, C1000000000000000000001E, C1000000000000000000001F, C10000000000000000000020, C10000000000000000000022, C10000000000000000000084, C10000000000000000000085, C1000000000000000000002B, C10000000000000000000033, C10000000000000000000034); path = Services; sourceTree = "<group>"; };
+		F10000000000000000000005 = {isa = PBXGroup; children = (C10000000000000000000008, C10000000000000000000081, C10000000000000000000082, C10000000000000000000083); path = Views; sourceTree = "<group>"; };
+		F10000000000000000000007 = {isa = PBXGroup; children = (C1000000000000000000000A, C10000000000000000000017, C10000000000000000000018, C10000000000000000000023, C10000000000000000000024, C10000000000000000000025, C10000000000000000000026, C10000000000000000000027, C10000000000000000000028, C1000000000000000000002A, C1000000000000000000002C); path = PhotoMetadataAgentTests; sourceTree = "<group>"; };
+		F10000000000000000000008 = {isa = PBXGroup; children = (C1000000000000000000000D, C1000000000000000000000E); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000001 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000011;
+			buildPhases = (E10000000000000000000011, E10000000000000000000001, E10000000000000000000021);
+			buildRules = ();
+			dependencies = ();
+			name = PhotoMetadataAgent;
+			productName = PhotoMetadataAgent;
+			productReference = C1000000000000000000000D;
+			productType = "com.apple.product-type.application";
+		};
+		A10000000000000000000002 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000012;
+			buildPhases = (E10000000000000000000012, E10000000000000000000002, E10000000000000000000022);
+			buildRules = ();
+			dependencies = (D10000000000000000000002);
+			name = PhotoMetadataAgentTests;
+			productName = PhotoMetadataAgentTests;
+			productReference = C1000000000000000000000E;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000000 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					A10000000000000000000001 = {CreatedOnToolsVersion = 26.6; };
+					A10000000000000000000002 = {CreatedOnToolsVersion = 26.6; TestTargetID = A10000000000000000000001; };
+				};
+			};
+			buildConfigurationList = A10000000000000000000010;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base, zh-Hans);
+			mainGroup = F10000000000000000000000;
+			productRefGroup = F10000000000000000000008;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A10000000000000000000001, A10000000000000000000002);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E10000000000000000000021 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000070, B1000000000000000000000B, B10000000000000000000026, B1000000000000000000002A, B1000000000000000000002B, B10000000000000000000040, B1000000000000000000002E); runOnlyForDeploymentPostprocessing = 0; };
+		E10000000000000000000022 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E10000000000000000000011 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B10000000000000000000001, B10000000000000000000002, B10000000000000000000003, B10000000000000000000004, B10000000000000000000005, B10000000000000000000006, B10000000000000000000008, B10000000000000000000081, B10000000000000000000082, B10000000000000000000083, B1000000000000000000000D, B1000000000000000000000E, B1000000000000000000000F, B10000000000000000000016, B10000000000000000000017, B10000000000000000000018, B10000000000000000000019, B1000000000000000000001A, B1000000000000000000001B, B1000000000000000000001C, B1000000000000000000001D, B1000000000000000000001F, B10000000000000000000084, B10000000000000000000085, B10000000000000000000028, B1000000000000000000002C, B1000000000000000000002D); runOnlyForDeploymentPostprocessing = 0; };
+		E10000000000000000000012 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B1000000000000000000000A, B10000000000000000000014, B10000000000000000000015, B10000000000000000000020, B10000000000000000000021, B10000000000000000000022, B10000000000000000000023, B10000000000000000000024, B10000000000000000000025, B10000000000000000000027, B10000000000000000000029); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		C10000000000000000000031 = {
+			isa = PBXVariantGroup;
+			children = (C1000000000000000000002D, C1000000000000000000002E);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000032 = {
+			isa = PBXVariantGroup;
+			children = (C1000000000000000000002F, C10000000000000000000030);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000042 = {
+			isa = PBXVariantGroup;
+			children = (C10000000000000000000040);
+			name = Localizable.stringsdict;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000070 = {isa = PBXVariantGroup; children = (C10000000000000000000071, C10000000000000000000072); name = AgentGuide.txt; sourceTree = "<group>"; };
+/* End PBXVariantGroup section */
+
+/* Begin PBXTargetDependency section */
+		D10000000000000000000002 = {isa = PBXTargetDependency; target = A10000000000000000000001; targetProxy = D10000000000000000000001; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000101 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; ONLY_ACTIVE_ARCH = YES; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		A10000000000000000000102 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; VALIDATE_PRODUCT = YES; }; name = Release; };
+		A10000000000000000000111 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 14; DEVELOPMENT_TEAM = THR25KZD53; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = PhotoMetadataAgent/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.3.0; PRODUCT_BUNDLE_IDENTIFIER = com.yufeng.PhotoMetadataAgent; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		A10000000000000000000112 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 14; DEVELOPMENT_TEAM = THR25KZD53; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = PhotoMetadataAgent/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.3.0; PRODUCT_BUNDLE_IDENTIFIER = com.yufeng.PhotoMetadataAgent; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		A10000000000000000000121 = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = THR25KZD53; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.yufeng.PhotoMetadataAgentTests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhotoMetadataAgent.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PhotoMetadataAgent"; }; name = Debug; };
+		A10000000000000000000122 = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = THR25KZD53; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.yufeng.PhotoMetadataAgentTests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhotoMetadataAgent.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PhotoMetadataAgent"; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000101, A10000000000000000000102); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000011 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000111, A10000000000000000000112); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000012 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000121, A10000000000000000000122); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = A10000000000000000000000;
+}

@@ -1,0 +1,32 @@
+照片信使：按用户要求读取 iPhone 上的照片
+接口契约：photo-courier/1.0。接口定义见 /openapi.json。
+
+使用条件
+在与 iPhone 连接同一 Wi-Fi 或通过数据线相连的电脑上运行。Agent 需要能下载文件，并能用自己的看图工具打开图片。无需安装配套程序、Xcode 或 MCP，也无需启用 iCloud。请让照片信使始终保持在前台。
+
+按用户意图读取
+只读取当前任务需要的照片和信息。不要为了测试连接而列出、导出或打开照片或元数据。用当前对话的语言，以一两句话回答用户的问题或说明需要的操作。除非用户问起或必须采取行动，否则省略 pin、端口、权限名、哈希、任务编号和重试细节，不主动统计照片、分析地点或描述未被问到的照片。
+
+校验服务端身份
+使用用户从 App 复制的地址和公钥 pin。pin 是服务端公钥 DER SubjectPublicKeyInfo 的 SHA-256，curl 格式为 sha256//<base64>。每次连接都要在发送任何 HTTP 请求前校验，包括首次 GET /。例如：
+  curl --insecure --pinnedpubkey 'sha256//<base64>' https://<endpoint>/
+--insecure 只跳过公共 CA 检查，必须和 --pinnedpubkey 一起使用。不用 curl 时，从对端实际出示的证书按相同方式计算公钥哈希：
+  openssl x509 -pubkey -noout | openssl pkey -pubin -outform der |
+    openssl dgst -sha256 -binary | base64
+只信任从 App 复制的 pin，不从本页、API 或 Bonjour 获取。App 重新打开后仍使用同一 pin；地址和端口可能改变。令牌与配对密钥仅供当前前台会话使用。地址缺失或不可达时，用 Bonjour 查找 _photocourier._tcp.local.，仍须校验原 pin。pin 缺失、无法校验或不符时停止并告知用户。
+
+配对和读取
+status_url、result_url、manifest_url、files[].download_url 都是相对路径，请用同一已校验的 HTTPS 地址补全。例如服务地址为 https://phone.local:8123 时，/v1/jobs/<id>/result 的完整地址是 https://phone.local:8123/v1/jobs/<id>/result。下载也须校验同一 pin。字段定义见 /openapi.json。
+
+1. 向 POST /v1/pairings 提交 client_name 和 requested_scopes。查找和查看照片申请 metadata 与 preview；仅当任务涉及地点或位置时才加 location；任务需要原图时才加 original；只有用户同意由 iOS 下载仅存于 iCloud 的照片时才加 icloud。尚无任务时只申请 metadata 和 preview。用户在批准卡上可以单独关闭可选权限，并选择可读时间范围（默认最近 30 天）。提醒用户在 iPhone 点「允许」。同一电脑发起的新请求会替换先前等待中的请求，一次只发起一个。
+2. 用 X-Pairing-Secret: poll_secret 轮询返回的 status_url，频率不超过每秒一次。状态为 denied 或 expired 时停止。批准后在 {tokenSeconds} 秒内领取 access_token，并留意实际授予的 granted_scopes 与 date_window / earliest_allowed_date，不要重试用户关闭的权限。拿到令牌即表示已连接。用户尚未给任务时，停止调用接口（包括 GET /v1/session），只回复「已连接，可以查照片了」或对应译文，然后等待。已有任务就直接执行；此时可通过 GET /v1/session 确认已授权限、时间窗、图库模式（picked_only / limited / full）和手选张数。
+3. 后续照片和任务请求均带 Authorization: Bearer <access_token>。如果用户要按图内文字找照片（发票、收据、账单、聊天/文档截图、笔记、路牌等），优先调用 POST /v1/text-searches：iPhone 会在端侧完全离线运行 Vision OCR（按最新优先最多扫 {maxTextSearchCandidates} 张），只返回命中的照片和简短文字片段 matched_text_snippets，无关照片不会离开手机。
+   其他检索向 POST /v1/metadata-exports 提交 start、end_exclusive（YYYY-MM-DD）和 time_zone_identifier（每次最多 {maxDays} 天，且须在会话允许的时间窗内）。可用 favorites_only、screenshots_only、exclude_screenshots 缩小范围，或使用 GET /v1/albums 返回的 album_identifier（此时日期可省略）。若用户已在 App 内选片（selected_photo_count > 0），提交 {} 即可只读取所选照片；若 library_access 为 picked_only 且尚未选片，提醒用户在照片信使中挑选照片或开启相册访问。
+4. 约每秒轮询一次 /v1/jobs/<job_identifier>，直到 succeeded、failed 或 cancelled。成功后分别下载 result_url 与 manifest_url 各一次，核对字节数和 SHA-256，再解析 JSONL。保留 asset_identifier 原值。未授予 location 权限时不含 GPS 字段；没有 GPS 只表示地点未知。
+5. 向 POST /v1/image-exports 提交结果中的 asset_identifiers，使用 representation: "preview" 和 maximum_edge_pixels: {previewEdge}（预览图自动移除 EXIF 和 GPS）。尽量只拉真正需要的照片。任意原图导出或单次超过 {previewConfirmThreshold} 张预览图时，任务会暂停并显示 awaiting_confirmation: true，需提醒用户在手机上二次确认后才会继续（若用户拒绝会返回 user_denied）。任务成功后，每个 files[].download_url 只下载一次，核对 byte_count 和 sha256。无法读取的项目列在 failed_items 中（如 image_data_unavailable、not_selected、outside_session_window），其余项目仍可下载，无需逐张重试。取得 icloud 权限后可设置 allow_icloud_download: true（单张限时 90 秒）。描述照片前，务必用自己的看图工具打开保存的 JPEG；仅下载文件无法得知画面内容。
+6. 仅在任务需要且已批准 original 权限时，对选定 ID 请求 representation: "original"，不要传 maximum_edge_pixels。原图导出每次都会在手机上二次确认，且可能为 HEIC 或 DNG；看图识别请优先用预览图。
+
+恢复和边界
+下载只允许尝试一次：保存首次响应，不要先探测再下载。遇 410 export_consumed 或传输中断请重建任务。遇 409 courier_busy 请等待当前任务，或向 DELETE /v1/jobs/<job_identifier> 取消不需要的任务；遇 429 请退避（job_limit_reached 需新前台会话）。遇 401 token_address_mismatch 请改用配对时的同一地址，或从新地址重新配对。遇 403 date_outside_session_window 或 user_denied 请直接告知用户，不要重复试探。每次只执行一个导出任务，单次会话上限 {maxJobs} 个。不支持视频、修改或删除。
+离开前台会撤销授权并删除 App 侧临时副本；重新打开后用同一 pin 重新配对。
+Agent 保存到本地的文件不会随 iPhone 清除，请按用户要求处理，不要上传到无关服务。
